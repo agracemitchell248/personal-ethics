@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 04 · Personal Ethics & The New Identity — The Liberation Series</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root {
+    --deep-forest:   #1a2e1a;
+    --warm-clay:     #8b4513;
+    --gold:          #c9a84c;
+    --cream:         #f5f0e8;
+    --warm-white:    #faf8f4;
+    --plum:          #4a1942;
+    --sage:          #5a7a4a;
+    --ember:         #c05c2a;
+    --charcoal:      #2c2c2c;
+    --mid:           #6b6b6b;
+    --border:        #e0d8cc;
+    --gold-bg:       #fdf6e3;
+    --plum-bg:       #f5eef5;
+    --sage-bg:       #eef4ee;
+    --ember-bg:      #fdf0ea;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep-forest);
+    color: var(--charcoal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 5rem;
+    margin: 0;
+  }
+  .header { text-align: center; margin-bottom: 1.5rem; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: #fff; letter-spacing: 0.02em; }
+  .logo em { font-style: italic; color: var(--gold); }
+  .logo-sub { font-size: 0.72rem; font-weight: 300; color: rgba(255,255,255,0.5); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 0.25rem; }
+
+  .progress-wrap { width: 100%; max-width: 660px; margin-bottom: 1.25rem; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+  .progress-track { height: 3px; background: rgba(255,255,255,0.12); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 3px; width: 0%; background: linear-gradient(90deg, var(--gold) 0%, var(--ember) 100%); border-radius: 2px; transition: width 0.5s ease; }
+
+  .card { background: var(--cream); border-radius: 20px; width: 100%; max-width: 660px; box-shadow: 0 8px 40px rgba(0,0,0,0.25); overflow: hidden; }
+  .card-body { padding: 2.25rem 2rem 1rem; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .eyebrow { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ember); margin-bottom: 0.5rem; }
+  .screen-title { font-family: 'Playfair Display', serif; font-size: 1.75rem; line-height: 1.25; color: var(--deep-forest); margin-bottom: 1rem; }
+  .screen-desc { font-size: 0.975rem; line-height: 1.7; color: var(--charcoal); margin-bottom: 1.25rem; }
+
+  .affirmations { background: var(--plum-bg); border-left: 3px solid var(--plum); border-radius: 0 10px 10px 0; padding: 1.25rem 1.5rem; margin: 1.25rem 0; }
+  .affirmations p { font-size: 0.92rem; line-height: 1.65; color: #3a1535; margin-bottom: 0.5rem; }
+  .affirmations p:last-child { margin-bottom: 0; }
+
+  .pull-quote { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-style: italic; line-height: 1.65; color: var(--deep-forest); border-left: 3px solid var(--gold); padding: 1rem 1.5rem; margin: 1.5rem 0; background: var(--gold-bg); border-radius: 0 10px 10px 0; }
+
+  .section-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 600; color: var(--gold); opacity: 0.4; line-height: 1; margin-bottom: 0.25rem; }
+
+  .reflect-block { background: var(--ember-bg); border-radius: 12px; padding: 1.25rem; margin: 1.25rem 0; border-left: 4px solid var(--ember); }
+  .reflect-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ember); margin-bottom: 0.5rem; }
+  .reflect-question { font-size: 0.95rem; line-height: 1.65; color: var(--charcoal); margin-bottom: 0.75rem; }
+  textarea, input[type="text"] {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 0.85rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; background: var(--warm-white); color: var(--charcoal); line-height: 1.6; transition: border-color 0.2s;
+  }
+  textarea { min-height: 100px; resize: vertical; }
+  textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--ember); }
+  textarea::placeholder, input::placeholder { color: #b0a898; font-style: italic; }
+  label.field-label { display:block; font-size:0.78rem; font-weight:500; color:var(--mid); margin-bottom:0.4rem; }
+
+  .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+  .choice-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.1rem 0.9rem; border: 2px solid var(--border); border-radius: 14px; cursor: pointer; transition: border-color 0.2s, background 0.2s; background: var(--warm-white); gap: 0.3rem; }
+  .choice-card:has(input:checked) { border-color: var(--ember); background: var(--ember-bg); }
+  .choice-card input { display: none; }
+  .choice-emoji { font-size: 1.5rem; margin-bottom: 0.15rem; }
+  .choice-card strong { font-size: 0.85rem; color: var(--deep-forest); }
+
+  .value-chip-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 1.5rem; }
+  .value-chip { padding: 0.55rem 1.1rem; border: 2px solid var(--border); border-radius: 30px; background: var(--warm-white); font-size: 0.88rem; color: var(--charcoal); cursor: pointer; transition: all 0.18s; user-select: none; }
+  .value-chip.selected { border-color: var(--sage); background: var(--sage-bg); color: var(--deep-forest); font-weight: 500; }
+  .value-followups { display: flex; flex-direction: column; gap: 0.9rem; }
+  .value-followup { display: none; }
+  .value-followup.show { display: block; }
+
+  .pillar-block { background: var(--gold-bg); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; border-left: 4px solid var(--gold); }
+  .pillar-block.example { background: var(--sage-bg); border-left-color: var(--sage); }
+  .pillar-example-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sage); font-weight: 600; margin-bottom: 0.5rem; }
+
+  .expense-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+  .expense-row label { font-size: 0.9rem; color: var(--charcoal); flex: 1; }
+  .expense-row input { max-width: 120px; }
+
+  .scale-row { display: flex; gap: 0.4rem; margin: 0.75rem 0 0.25rem; flex-wrap: wrap; }
+  .scale-btn { width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--warm-white); font-size: 0.85rem; cursor: pointer; color: var(--mid); }
+  .scale-btn.selected { background: var(--ember); border-color: var(--ember); color: #fff; }
+
+  .divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+
+  .agreement-box { background: var(--plum-bg); border-radius: 12px; padding: 1.5rem; border-left: 4px solid var(--plum); margin: 1.25rem 0; }
+  .agreement-box p { font-size: 0.95rem; line-height: 1.7; color: #3a1535; font-style: italic; }
+  .sig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; }
+
+  .nav-bar { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem; border-top: 1px solid var(--border); background: var(--cream); gap: 0.75rem; }
+  .btn { padding: 0.7rem 1.5rem; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; border: none; transition: all 0.18s; }
+  .btn-primary { background: var(--ember); color: #fff; }
+  .btn-primary:hover { background: #a84a20; }
+  .btn-ghost { background: transparent; color: var(--mid); border: 1.5px solid var(--border); }
+  .btn-ghost:hover { background: var(--border); color: var(--charcoal); }
+
+  .completion-icon { font-size: 3rem; color: var(--gold); margin-bottom: 1rem; }
+  .completed-item { display:flex; align-items:center; gap:0.5rem; font-size:0.88rem; color:var(--charcoal); padding:0.3rem 0; }
+
+  @media (max-width: 600px) {
+    .card-body { padding: 1.75rem 1.25rem 1rem; }
+    .nav-bar { padding: 1rem 1.25rem; }
+    .sig-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">The <em>Liberation</em> Series</div>
+    <div class="logo-sub">Module 04 · Personal Ethics & The New Identity</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id="stepLabel">Step 1 of 12</span>
+      <span id="stepPct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="card">
+
+    <!-- SCREEN 1 — WELCOME -->
+    <div class="screen active" id="screen1">
+      <div class="card-body">
+        <div class="eyebrow">Welcome</div>
+        <h1 class="screen-title">You Stopped Trying to Be a Better Employee.</h1>
+        <p class="screen-desc">Corporate culture taught you a lot about performance and hierarchy. It didn't teach you how to feel safe in your own body while you earn a living, or how to define success beyond a title. In this module, we rewrite that script — together.</p>
+        <div class="affirmations">
+          <p>✦ &nbsp;This space is entirely yours. Nothing you write here is wrong.</p>
+          <p>✦ &nbsp;There is no single definition of success — only the one you're allowed to build.</p>
+          <p>✦ &nbsp;You can pause, breathe, or step away at any time. This work will be here when you return.</p>
+          <p>✦ &nbsp;Before you begin, know you'll leave with a working Ethics Charter — a living document, not a perfection contract.</p>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <span></span>
+        <button class="btn btn-primary" onclick="advance(2)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2 — CORE TEACHING: ETHICS, IDENTITY & PRICING -->
+    <div class="screen" id="screen2">
+      <div class="card-body">
+        <div class="section-num">01</div>
+        <div class="eyebrow">Core Teaching</div>
+        <h1 class="screen-title">Ethics Is the Spine of Your Business.</h1>
+        <p class="screen-desc">Most of us were trained in places where "ethics" meant compliance paperwork — meanwhile we were rewarded for overworking and self-betrayal. In liberated entrepreneurship, ethics becomes something more intimate: the way you treat your body, your time, your clients, your money, and your power.</p>
+        <p class="screen-desc">When you're regulated and grounded in your values, decisions get simpler. Does this launch plan honor my capacity? Does this price honor both my needs and my clients' dignity?</p>
+        <blockquote class="pull-quote">"Your identity sits on top of that spine. For years you may have been the compliant employee, or the high performer. Those identities kept you stuck. They're not required here."</blockquote>
+        <p class="screen-desc">Your price and your title are identity claims too — not branding fluff. When you choose a price from panic or people-pleasing, your nervous system feels it. When you choose a price from clarity and truth, your nervous system feels that too. The same is true of your title: "Founder," "Director," "Creative Director & Somatic Educator" — each is a doorway into certain rooms.</p>
+        <blockquote class="pull-quote">"Set prices that cover at least one real expense. Choose a price where one sale takes care of something concrete — your phone bill, your software, part of your rent. That way your pricing isn't theoretical; it's tangibly taking care of you."</blockquote>
+      </div>
+      <div class="nav-bar">
+        <button class="btn btn-ghost" onclick="advance(1)">← Back</button>
+        <button class="btn btn-primary" onclick="advance(3)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 4 — CORPORATE SCRIPTS I'M RELEASING -->
+    <div class="screen" id="screen3">
+      <div class="card-body">
+        <div class="eyebrow">Deep Reflection</div>
+        <h1 class="screen-title">Corporate Scripts I'm Releasing.</h1>
+        <p class="screen-desc">List 3 messages you internalized about success from jobs, school, or family. Example: "The most available person gets promoted." Example: "Rest is earned."</p>
+
+        <div class="reflect-block">
+          <div class="reflect-label">Message 1</div>
+          <textarea id="script1_msg" placeholder="A message you internalized about success..."></textarea>
+          <label class="field-label" style="margin-top:0.75rem;">How did this feel in my body, and how did it shape my decisions?</label>
+          <textarea id="script1_body" placeholder="Take your time. There's no right answer here."></textarea>
+          <label class="field-label" style="margin-top:0.75rem;">Does this belief come with me into entrepreneurship?</label>
+          <div class="choice-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <label class="choice-card"><input type="radio" name="script1_keep" value="yes"><strong>Yes</strong></label>
+            <label class="choice-card"><input type="radio" name="script1_keep" value="no"><strong>No</strong></label>
+            <label class="choice-card"><input type="radio" name="script1_keep" value="maybe"><strong>Maybe</strong></label>
+          </div>
+        </div>
+
+        <div class="reflect-block">
+          <div class="reflect-label">Message 2</div>
+          <textarea id="script2_msg" placeholder="A message you internalized about success..."></textarea>
+          <label class="field-label" style="margin-top:0.75rem;">How did this feel in my body, and how did it shape my decisions?</label>
+          <textarea id="script2_body" placeholder="Take your time. There's no right answer here."></textarea>
+          <label class="field-label" style="margin-top:0.75rem;">Does this belief come with me into entrepreneurship?</label>
+          <div class="choice-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <label class="choice-card"><input type="radio" name="script2_keep" value="yes"><strong>Yes</strong></label>
+            <label class="choice-card"><input type="radio" name="script2_keep" value="no"><strong>No</strong></label>
+            <label class="choice-card"><input type="radio" name="script2_keep" value="maybe"><strong>Maybe</strong></label>
+          </div>
+        </div>
+
+        <div class="reflect-block">
+          <div class="reflect-label">Message 3</div>
+          <textarea id="script3_msg" placeholder="A message you internalized about success..."></textarea>
+          <label class="field-label" style="margin-top:0.75rem;">How did this feel in my body, and how did it shape my decisions?</label>
+          <textarea id="script3_body" placeholder="Take your time. There's no right answer here."></textarea>
+          <label class="field-label" style="margin-top:0.75rem;">Does this belief come with me into entrepreneurship?</label>
+          <div class="choice-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <label class="choice-card"><input type="radio" name="script3_keep" value="yes"><strong>Yes</strong></label>
+            <label class="choice-card"><input type="radio" name="script3_keep" value="no"><strong>No</strong></label>
+            <label class="choice-card"><input type="radio" name="script3_keep" value="maybe"><strong>Maybe</strong></label>
+          </div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <button class="btn btn-ghost" onclick="advance(2)">← Back</button>
+        <button class="btn btn-primary" onclick="advance(4)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 5 — CORE ETHICAL VALUES -->
+    <div class="screen" id="screen4">
+      <div class="card-body">
+        <div class="eyebrow">Deep Reflection</div>
+        <h1 class="screen-title">My Core Ethical Values.</h1>
+        <p class="screen-desc">Tap to select the values that matter most in how you earn and serve.</p>
+        <div class="value-chip-grid" id="valueChipGrid">
+          <div class="value-chip" data-value="Integrity">Integrity</div>
+          <div class="value-chip" data-value="Transparency">Transparency</div>
+          <div class="value-chip" data-value="Community care">Community care</div>
+          <div class="value-chip" data-value="Sustainability">Sustainability</div>
+          <div class="value-chip" data-value="Liberation">Liberation</div>
+          <div class="value-chip" data-value="Rest">Rest</div>
+          <div class="value-chip" data-value="Respect">Respect</div>
+          <div class="value-chip" data-value="Equity">Equity</div>
+          <div class="value-chip" data-value="Boundaries">Boundaries</div>
+          <div class="value-chip" data-value="Generosity">Generosity</div>
+          <div class="value-chip" data-value="Authenticity">Authenticity</div>
+          <div class="value-chip" data-value="Accountability">Accountability</div>
+          <div class="value-chip" data-value="Joy">Joy</div>
+          <div class="value-chip" data-value="Flexibility">Flexibility</div>
+        </div>
+        <p class="screen-desc" style="font-size:0.85rem; font-style:italic; color:var(--mid);">Example: "In my business, transparency looks like clear pricing, no surprise fees, and honest timelines."</p>
+        <div class="value-followups" id="valueFollowups"></div>
+      </div>
+      <div class="nav-bar">
+        <button class="btn btn-ghost" onclick="advance(3)">← Back</button>
+        <button class="btn btn-primary" onclick="advance(5)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 6 — MONEY & PRICING RELATIONSHIP -->
+    <div class="screen" id="screen5">
+      <div class="card-body">
+        <div class="eyebrow">Deep Reflection</div>
+        <h1 class="screen-title">My Relationship to Money & Pricing.</h1>
+        <div class="reflect-block">
+          <div class="reflect-question">When I think about raising my prices, my body feels...</div>
+          <textarea id="money_body" placeholder="Notice what's there before you write."></textarea>
+        </div>
+        <div class="reflect-block">
+          <div class="reflect-question">The story I learned about "charging too much" is...</div>
+          <textarea id="money_story" placeholder="Where did this story come from?"></textarea>
+        </div>
+        <div class="reflect-block">
+          <div class="reflect-question">An ethical, regulated relationship with money would feel like...</div>
+          <textarea id="money_regulated" placeholder="Let yourself imagine it, even loosely."></textarea>
+        </div>
+        <div class="reflect-block">
+          <div class="reflect-question">What would it mean to treat myself as one of the people my ethics must also protect?</div>
+          <textarea id="money_selfprotect" placeholder="Take your time. There's no right answer here."></textarea>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <button class="btn btn-ghost" onclick="advance(4)">← Back</button>
+        <button class="btn btn-primary" onclick="advance(6)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 7 — ETHICS CHARTER: IDENTITY STATEMENT -->
+    <div class="screen" id="screen6">
+      <div class="card-body">
+        <div class="eyebrow">Ethics Charter</div>
+        <h1 class="screen-title">My Identity Statement.</h1>
+        <p class="screen-desc">Fill in the blanks. Let it be true, not impressive.</p>
+        <div class="reflect-block">
+          <label class="field-label">"I am a ______ who builds my work on the values of ______."</label>
+          <textarea id="identity_statement" placeholder="e.g. Founder, Director, Somatic Educator... who builds my work on..."></textarea>
+        </div>
+        <div class="reflect-block">
+          <label class="field-label">Optional: "I am no longer willing to be ______ in order to be seen as successful."</label>
+          <textarea id="identity_release" placeholder="Optional — only if it wants to come out."></textarea>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <button class="btn btn-ghost" onclick="advance(5)">← Back</button>
+        <button class="btn btn-primary" onclick="advance(7)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 8 — ETHICS CHARTER: PILLARS -->
+    <div class="screen" id="screen7">
+      <div class="card-body">
+        <div class="eyebrow">Ethics Charter</div>
+        <h1 class="screen-title">My Ethical Pillars.</h1>
+        <p class="screen-desc">Name 3–5 pillars. A pricing pillar is included below as a model — edit it to make it yours, or write your own.</p>
+
+        <div class="pillar-block example">
+          <div class="pillar-example-label">Model Pillar</div>
+          <label class="field-label">Pillar name</label>
+          <input type="text" id="pillar0_name" value="Resourced, Regulated Pricing">
+          <label class="field-label" style="margin-top:0.75rem;">In practice, this means I will...</label>
+          <textarea id="pillar0_practice">I choose prices that honor my needs and my clients' humanity. I do not use shame or false urgency to sell. I regularly check my pricing against my capacity and nervous system.</textarea>
+        </div>
+
+        <div class="pillar-block">
+          <label class="field-label">Pillar name</label>
+          <input type="text" id="pillar1_name" placeholder="e.g. Transparency, Rest, Community Care...">
+          <label class="field-label" style="margin-top:0.75rem;">In practice, this means I will...</label>
+          <textarea id="pillar1_practice" placeholder="Take your time. There's no right answer here."></textarea>
+        </div>
+
+        <div class="pillar-block">
+          <label class="field-label">Pillar name</label>
+          <input type="text" id="pillar2_name" placeholder="e.g. Transparency, Rest, Community Care...">
+          <label class="field-label" style="margin-top:0.75rem;">In practice, this means I will...</label>
+          <textarea id="pillar2_practice" placeholder="Take your time. There's no right answer here."></textarea>
+        </div>
+
+        <div class="pillar-block">
+          <label class="field-label">Pillar name</label>
+          <input type="text" id="pillar3_name" placeholder="e.g. Transparency, Rest, Community Care...">
+          <label class="field-label" style="margin-top:0.75rem;">In practice, this means I will...</label>
+          <textarea id="pillar3_practice" placeholder="Take your time. There's no right answer here."></textarea>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <button class="btn btn-ghost" onclick="advance(6)">← Back</button>
+        <button class="btn btn-primary" onclick="advance(8)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 9 — TITLE DISCOVERY -->
+    <div class="screen" id="screen8">
+      <div class="card-body">
+        <div class="eyebrow">Ethics Charter</div>
+        <h1 class="screen-title">My Chosen Professional Title.</h1>
+        <p class="screen-desc">Which rooms do you want to be invited into?</p>
+        <div class="choice-grid">
+          <label class="choice-card"><input type="checkbox" value="Corporate wellness"><span class="choice-emoji">🏢</span><strong>Corporate wellness</strong></label>
+          <label class="choice-card"><input type="checkbox" value="Community / grassroots"><span class="choice-emoji">🌱</span><strong>Community / grassroots</strong></label>
+          <label class="choice-card"><input type="checkbox" value="Academic / clinical"><span class="choice-emoji">🎓</span><strong>Academic / clinical</strong></label>
+          <label class="choice-card"><input type="checkbox" value="Online creator economy"><span class="choice-emoji">💻</span><strong>Online creator economy</strong></label>
+        </div>
+        <div class="reflect-block">
+          <div class="reflect-question">Brainstorm at least 3 possible titles for yourself. Say each one out loud — note what your body does: expansion, contraction, or neutral.</div>
+          <textarea id="title_brainstorm" placeholder="List a few titles, and what each felt like in your body."></textarea>
+        </div>
+        <div class="reflect-block">
+          <label class="field-label">The title I'm choosing for this season is:</label>
+          <input type="text" id="title_chosen" placeholder="Your chosen title">
+          <label class="field-label" style="margin-top:0.75rem;">This title opens doors while still feeling true to me because...</label>
+          <textarea id="title_why" placeholder="Take your time. There's no right answer here."></textarea>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <button class="btn btn-ghost" onclick="advance(7)">← Back</button>
+        <button class="btn btn-primary" onclick="advance(9)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 10 — ONE SALE, ONE EXPENSE -->
+    <div class="screen" id="screen9">
+      <div class="card-body">
+        <div class="eyebrow">Ethics Charter</div>
+        <h1 class="screen-title">One Sale, One Expense.</h1>
+        <p class="screen-desc">Remember — starting out, you simply need to cover your expenses. Entrepreneurship has no financial cap, but verifying you can generate income is your first order of business.</p>
+
+        <label class="field-label">List 5 monthly expenses that matter to you:</label>
+        <div class="expense-row"><label>Phone bill</label><input type="text" id="exp_phone" placeholder="$"></div>
+        <div class="expense-row"><label>Internet</label><input type="text" id="exp_internet" placeholder="$"></div>
+        <div class="expense-row"><label>Therapy / medical</label><input type="text" id="exp_therapy" placeholder="$"></div>
+        <div class="expense-row"><label>Software / subscriptions</label><input type="text" id="exp_software" placeholder="$"></div>
+        <div class="expense-row"><label>Rent / coworking</label><input type="text" id="exp_rent" placeholder="$"></div>
+
+        <div class="divider"></div>
+
+        <label class="field-label">Choose one offer (service or product):</label>
+        <input type="text" id="offer_name" placeholder="Offer name" style="margin-bottom:0.75rem;">
+        <label class="field-label">Current price:</label>
+        <input type="text" id="offer_current" placeholder="$" style="margin-bottom:0.75rem;">
+        <label class="field-label">What price would allow ONE sale to fully cover ONE of the expenses above?</label>
+        <input type="text" id="offer_new" placeholder="New potential price: $" style="margin-bottom:0.75rem;">
+        <label class="field-label">It would fully cover:</label>
+        <input type="text" id="offer_covers" placeholder="Which expense">
+
+        <div class="reflect-block" style="margin-top:1.25rem;">
+          <div class="reflect-question">Somatic check: when I imagine saying this new price out loud, my body feels...</div>
+          <textarea id="offer_bodyfeel" placeholder="Notice, without fixing."></textarea>
+          <label class="field-label" style="margin-top:0.75rem;">On a scale of 1–10, how tolerable does this price feel right now?</label>
+          <div class="scale-row" id="toleranceScale"></div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <button class="btn btn-ghost" onclick="advance(8)">← Back</button>
+        <button class="btn btn-primary" onclick="advance(10)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 11 — SELF-AGREEMENT -->
+    <div class="screen" id="screen10">
+      <div class="card-body">
+        <div class="eyebrow">Ethics Charter</div>
+        <h1 class="screen-title">My Self-Agreement.</h1>
+        <div class="agreement-box">
+          <p>"I understand this Ethics Charter is a living document, not a perfection contract. When I drift into old survival patterns, I agree to return here with compassion, adjust as needed, and keep choosing my liberated identity."</p>
+        </div>
+        <div class="sig-row">
+          <div>
+            <label class="field-label">Signature</label>
+            <input type="text" id="sig_name" placeholder="Type your name">
+          </div>
+          <div>
+            <label class="field-label">Date</label>
+            <input type="text" id="sig_date" placeholder="MM/DD/YYYY">
+          </div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <button class="btn btn-ghost" onclick="advance(9)">← Back</button>
+        <button class="btn btn-primary" onclick="advance(11)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 12 — INTEGRATION / CLOSING -->
+    <div class="screen" id="screen11">
+      <div class="card-body">
+        <div class="eyebrow">Integration</div>
+        <h1 class="screen-title">Carrying This Forward.</h1>
+        <p class="screen-desc">Before you close this page, take a slow breath. Bring to mind one value you're choosing for your business. Picture yourself already living it — the title that fits, the pricing that feels clean, the boundaries that protect your body and spirit.</p>
+        <p class="screen-desc">Notice how you stand in that image. Let that version of you come forward into the work ahead.</p>
+        <blockquote class="pull-quote">"You're allowed to build a business that feels good in your body and liberated in your spirit."</blockquote>
+      </div>
+      <div class="nav-bar">
+        <button class="btn btn-ghost" onclick="advance(10)">← Back</button>
+        <button class="btn btn-primary" onclick="advance(12)">Complete Module →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 13 — COMPLETION -->
+    <div class="screen" id="screen12">
+      <div class="card-body" style="padding: 2.5rem 2rem 1rem; text-align:center;">
+
+        <!-- ACKNOWLEDGEMENT -->
+        <div class="completion-icon">🌿</div>
+        <h2 class="screen-title" style="text-align:center;">You showed up for yourself today.</h2>
+        <p class="screen-desc" style="text-align:center;">That took courage. The work you did here lives in your body now. It doesn't disappear when you close this tab.</p>
+        <p class="screen-desc" style="text-align:center;">Come back when you're ready. The next step will be waiting.</p>
+
+        <div style="background:var(--gold-bg); border-radius:14px; padding:1.25rem 1.5rem; text-align:left; margin-bottom:1.25rem; border:1px solid rgba(201,168,76,0.25);">
+          <div style="font-size:0.7rem; font-weight:600; letter-spacing:0.13em; text-transform:uppercase; color:var(--warm-clay); margin-bottom:0.85rem;">What You Completed Today</div>
+          <div class="completed-item"><span>🌿</span> Named the corporate scripts you're releasing</div>
+          <div class="completed-item"><span>🌿</span> Defined your core ethical values</div>
+          <div class="completed-item"><span>🌿</span> Reflected on your relationship to money and pricing</div>
+          <div class="completed-item"><span>🌿</span> Wrote your identity statement and ethical pillars</div>
+          <div class="completed-item"><span>🌿</span> Chose a professional title that feels true</div>
+          <div class="completed-item"><span>🌿</span> Set a regulated price tied to a real expense</div>
+          <div class="completed-item"><span>🌿</span> Signed your Ethics Charter self-agreement</div>
+        </div>
+
+        <!-- DOWNLOAD PDF -->
+        <div style="background:var(--deep-forest); border-radius:14px; padding:1.5rem; margin-bottom:1rem;">
+          <div style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--gold); margin-bottom:0.4rem; display:flex; align-items:center; justify-content:center; gap:0.5rem;">🌿 <strong>Download Your Reflections</strong></div>
+          <p style="font-size:0.85rem; color:rgba(255,255,255,0.6); margin-bottom:1rem; line-height:1.6;">A formatted record of everything you wrote today — yours to keep.</p>
+          <button class="btn btn-primary" style="width:100%; padding:0.85rem; font-size:0.95rem;" onclick="downloadPDF()">Download PDF →</button>
+          <p style="font-size:0.78rem; color:rgba(255,255,255,0.3); font-style:italic; margin-top:0.65rem;">Saves to your device. Private — nothing leaves your browser.</p>
+        </div>
+
+        <!-- TEA CTA -->
+        <div style="padding:2rem 1.5rem; background:linear-gradient(135deg, #3a2010, #2a1a0e); border:1px solid rgba(201,168,76,0.25); border-radius:16px; text-align:center; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:-10px; right:16px; font-size:5rem; opacity:0.07; pointer-events:none; user-select:none;">🍵</div>
+          <p style="font-size:0.68rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--ember); margin-bottom:0.65rem; font-weight:500;">You Don't Have to Do This Alone</p>
+          <h3 style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.45rem; color:#fff; margin-bottom:0.85rem;">Come Have Tea With Us</h3>
+          <p style="font-size:0.88rem; color:rgba(255,255,255,0.6); line-height:1.75; margin-bottom:1.5rem;">Pull up a chair. Ask the real questions. Be witnessed.</p>
+          <a href="https://www.unbrokenpathways.org/isha-gaines-med-lpc" target="_blank" rel="noopener"
+             style="display:inline-block; background:var(--gold); color:var(--deep-forest); font-family:'DM Sans',sans-serif; font-weight:600; font-size:0.9rem; letter-spacing:0.04em; padding:0.85rem 2.25rem; border-radius:50px; text-decoration:none; box-shadow:0 4px 18px rgba(201,168,76,0.3);">
+            Let's Rise Together →
+          </a>
+          <p style="margin-top:0.85rem; font-size:0.75rem; font-style:italic; color:rgba(255,255,255,0.4);">Sessions are intimate by design. Come as you are.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  let currentScreen = 1;
+  const TOTAL_SCREENS = 12;
+
+  function advance(n) {
+    const current = document.getElementById('screen' + currentScreen);
+    const next = document.getElementById('screen' + n);
+    if (!next) return;
+    current.classList.remove('active');
+    next.classList.add('active');
+    currentScreen = n;
+    updateProgress(n);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateProgress(step) {
+    const pct = Math.round(((step - 1) / (TOTAL_SCREENS - 1)) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('stepLabel').textContent = 'Step ' + step + ' of ' + TOTAL_SCREENS;
+    document.getElementById('stepPct').textContent = pct + '%';
+  }
+
+  // Value chip selection + dynamic followups
+  const valueFollowupsContainer = document.getElementById('valueFollowups');
+  document.querySelectorAll('.value-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      chip.classList.toggle('selected');
+      renderValueFollowups();
+    });
+  });
+
+  function renderValueFollowups() {
+    const selected = Array.from(document.querySelectorAll('.value-chip.selected')).map(c => c.dataset.value);
+    valueFollowupsContainer.innerHTML = '';
+    selected.forEach(val => {
+      const id = 'valuetext_' + val.replace(/[^a-zA-Z0-9]/g, '');
+      const existing = document.getElementById(id);
+      const savedVal = existing ? existing.value : '';
+      const block = document.createElement('div');
+      block.className = 'reflect-block';
+      block.innerHTML = `<div class="reflect-question">In my business, <strong>${val}</strong> looks like...</div>
+        <textarea id="${id}" placeholder="Take your time. There's no right answer here.">${savedVal}</textarea>`;
+      valueFollowupsContainer.appendChild(block);
+    });
+  }
+
+  // Tolerance scale 1-10
+  const scaleRow = document.getElementById('toleranceScale');
+  let toleranceValue = null;
+  for (let i = 1; i <= 10; i++) {
+    const btn = document.createElement('div');
+    btn.className = 'scale-btn';
+    btn.textContent = i;
+    btn.onclick = () => {
+      document.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      toleranceValue = i;
+    };
+    scaleRow.appendChild(btn);
+  }
+
+  // ---- PDF Download ----
+  function val(id) {
+    const el = document.getElementById(id);
+    if (!el) return '';
+    if (el.type === 'radio' || el.type === 'checkbox') return '';
+    return el.value || '';
+  }
+  function radioVal(name) {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : '';
+  }
+  function checkedBoxes() {
+    return Array.from(document.querySelectorAll('#screen9 input[type="checkbox"]:checked')).map(c => c.value).join(', ');
+  }
+
+  function downloadPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+    const marginX = 56;
+    let y = 64;
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const maxWidth = 500;
+
+    function ensureSpace(lines) {
+      if (y + lines * 16 > pageHeight - 56) { doc.addPage(); y = 64; }
+    }
+    function heading(text) {
+      ensureSpace(3);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(14);
+      doc.text(text, marginX, y); y += 22;
+    }
+    function label(text) {
+      ensureSpace(2);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5);
+      doc.text(text, marginX, y); y += 15;
+    }
+    function body(text) {
+      if (!text) text = '(left blank)';
+      const lines = doc.splitTextToSize(text, maxWidth);
+      ensureSpace(lines.length + 1);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5);
+      doc.text(lines, marginX, y);
+      y += lines.length * 14 + 10;
+    }
+    function divider() {
+      ensureSpace(2);
+      doc.setDrawColor(200); doc.line(marginX, y, marginX + maxWidth, y); y += 16;
+    }
+
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(18);
+    doc.text("Module 04 · Personal Ethics & The New Identity", marginX, y); y += 18;
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+    doc.setTextColor(120);
+    doc.text("The Liberation Series — Your Reflections", marginX, y); y += 26;
+    doc.setTextColor(0);
+
+    heading("Corporate Scripts I'm Releasing");
+    [1,2,3].forEach(n => {
+      label(`Message ${n}:`); body(val(`script${n}_msg`));
+      label('Body sensation / impact on decisions:'); body(val(`script${n}_body`));
+      label('Coming with me?'); body(radioVal(`script${n}_keep`));
+      divider();
+    });
+
+    heading('My Core Ethical Values');
+    const selectedVals = Array.from(document.querySelectorAll('.value-chip.selected')).map(c => c.dataset.value);
+    label('Selected values:'); body(selectedVals.join(', '));
+    selectedVals.forEach(v => {
+      const id = 'valuetext_' + v.replace(/[^a-zA-Z0-9]/g, '');
+      label(`In my business, ${v} looks like:`); body(val(id));
+    });
+    divider();
+
+    heading('My Relationship to Money & Pricing');
+    label('Raising prices, my body feels:'); body(val('money_body'));
+    label('The story I learned about charging too much:'); body(val('money_story'));
+    label('An ethical, regulated relationship with money:'); body(val('money_regulated'));
+    label('Treating myself as protected by my ethics:'); body(val('money_selfprotect'));
+    divider();
+
+    heading('My Identity Statement');
+    label('Identity statement:'); body(val('identity_statement'));
+    label('No longer willing to be:'); body(val('identity_release'));
+    divider();
+
+    heading('My Ethical Pillars');
+    for (let i = 0; i <= 3; i++) {
+      const name = val(`pillar${i}_name`);
+      const practice = val(`pillar${i}_practice`);
+      if (name || practice) {
+        label(`Pillar: ${name}`); body(practice);
+      }
+    }
+    divider();
+
+    heading('My Chosen Professional Title');
+    label('Rooms I want to be invited into:'); body(checkedBoxes());
+    label('Title brainstorm & body sensations:'); body(val('title_brainstorm'));
+    label('Chosen title:'); body(val('title_chosen'));
+    label('Why it feels true:'); body(val('title_why'));
+    divider();
+
+    heading('One Sale, One Expense');
+    label('Monthly expenses:');
+    body(`Phone: ${val('exp_phone')} | Internet: ${val('exp_internet')} | Therapy/Medical: ${val('exp_therapy')} | Software: ${val('exp_software')} | Rent/Coworking: ${val('exp_rent')}`);
+    label('Offer:'); body(val('offer_name'));
+    label('Current price / New price:'); body(`${val('offer_current')} → ${val('offer_new')}`);
+    label('Fully covers:'); body(val('offer_covers'));
+    label('Somatic check:'); body(val('offer_bodyfeel'));
+    label('Tolerability (1-10):'); body(toleranceValue ? String(toleranceValue) : '');
+    divider();
+
+    heading('Self-Agreement');
+    body('"I understand this Ethics Charter is a living document, not a perfection contract. When I drift into old survival patterns, I agree to return here with compassion, adjust as needed, and keep choosing my liberated identity."');
+    label('Signed:'); body(`${val('sig_name')}   Date: ${val('sig_date')}`);
+
+    doc.save('Module-04-Personal-Ethics-Reflections.pdf');
+  }
+</script>
+</body>
+</html>
