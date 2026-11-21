@@ -121,6 +121,14 @@
     .nav-bar { padding: 1rem 1.25rem; }
     .sig-row { grid-template-columns: 1fr; }
   }
+
+  .video-wrapper { position: relative; width: 100%; max-width: 400px; margin: 0.6rem auto; border-radius: 10px; overflow: hidden; background: #000; }
+  .video-wrapper video { display: block; width: 100%; height: auto; }
+  .video-play-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(0,0,0,0.35); border: none; padding: 0; cursor: pointer; color: #fff; text-align: center; transition: opacity 0.2s ease; }
+  .video-play-overlay.hidden { opacity: 0; pointer-events: none; }
+  .video-play-button { width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 28px rgba(0,0,0,0.24); }
+  .video-play-button svg { width: 22px; height: 22px; fill: #111; }
+  .video-hint { font-size: 0.68rem; background: rgba(0,0,0,0.55); border-radius: 999px; padding: 4px 10px; }
 </style>
 </head>
 <body>
@@ -145,6 +153,18 @@
       <div class="card-body">
         <div class="eyebrow">Welcome</div>
         <h1 class="screen-title">You Stopped Trying to Be a Better Employee.</h1>
+        <div class="video-wrapper">
+          <video id="intro-video" controls playsinline webkit-playsinline preload="metadata" poster="assets/images/personal-ethics-intro-poster.jpg">
+            <source src="assets/video/personal-ethics-intro.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <button class="video-play-overlay" type="button" aria-label="Play video: Personal Ethics and the New Identity">
+            <span class="video-play-button">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span class="video-hint">Tap to play</span>
+          </button>
+        </div>
         <p class="screen-desc">Corporate culture taught you a lot about performance and hierarchy. It didn't teach you how to feel safe in your own body while you earn a living, or how to define success beyond a title. In this module, we rewrite that script — together.</p>
         <div class="affirmations">
           <p>✦ &nbsp;This space is entirely yours. Nothing you write here is wrong.</p>
@@ -165,6 +185,18 @@
         <div class="section-num">01</div>
         <div class="eyebrow">Core Teaching</div>
         <h1 class="screen-title">Ethics Is the Spine of Your Business.</h1>
+        <div class="video-wrapper">
+          <video id="teaching-video" controls playsinline webkit-playsinline preload="metadata" poster="assets/images/ethics-identity-and-regulated-pricing-poster.jpg">
+            <source src="assets/video/ethics-identity-and-regulated-pricing.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <button class="video-play-overlay" type="button" aria-label="Play video: Ethics, Identity and Regulated Pricing">
+            <span class="video-play-button">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span class="video-hint">Tap to play</span>
+          </button>
+        </div>
         <p class="screen-desc">Most of us were trained in places where "ethics" meant compliance paperwork — meanwhile we were rewarded for overworking and self-betrayal. In liberated entrepreneurship, ethics becomes something more intimate: the way you treat your body, your time, your clients, your money, and your power.</p>
         <p class="screen-desc">When you're regulated and grounded in your values, decisions get simpler. Does this launch plan honor my capacity? Does this price honor both my needs and my clients' dignity?</p>
         <blockquote class="pull-quote">"Your identity sits on top of that spine. For years you may have been the compliant employee, or the high performer. Those identities kept you stuck. They're not required here."</blockquote>
@@ -509,7 +541,46 @@
   let currentScreen = 1;
   const TOTAL_SCREENS = 12;
 
+  function stopGuideVideos() {
+    document.querySelectorAll('.video-wrapper video').forEach(function (video) {
+      if (!video.paused) video.pause();
+    });
+  }
+
+  function initGuideVideos() {
+    document.querySelectorAll('.video-wrapper').forEach(function (wrapper) {
+      const video = wrapper.querySelector('video');
+      const overlay = wrapper.querySelector('.video-play-overlay');
+      if (!video || !overlay) return;
+      const hide = () => overlay.classList.add('hidden');
+      const show = () => overlay.classList.remove('hidden');
+
+      overlay.addEventListener('click', () => {
+        video.play().then(hide).catch(() => {});
+      });
+
+      video.addEventListener('play', hide);
+      video.addEventListener('pause', show);
+      video.addEventListener('ended', show);
+      video.addEventListener('seeking', show);
+      video.addEventListener('seeked', () => { if (!video.paused) hide(); });
+      video.addEventListener('webkitbeginfullscreen', hide);
+
+      video.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (video.paused || video.ended) {
+          video.play().then(hide).catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    });
+  }
+
+  initGuideVideos();
+
   function advance(n) {
+    stopGuideVideos();
     const current = document.getElementById('screen' + currentScreen);
     const next = document.getElementById('screen' + n);
     if (!next) return;

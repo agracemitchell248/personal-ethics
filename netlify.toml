@@ -1,0 +1,10 @@
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/assets/video/*"
+  [headers.values]
+    Content-Type = "video/mp4"
+    Accept-Ranges = "bytes"
