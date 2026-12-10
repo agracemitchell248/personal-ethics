@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Module 04 · Personal Ethics & The New Identity — The Liberation Series</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -120,6 +120,24 @@
     .card-body { padding: 1.75rem 1.25rem 1rem; }
     .nav-bar { padding: 1rem 1.25rem; }
     .sig-row { grid-template-columns: 1fr; }
+  }
+
+  /* No-scroll layout: the page fits the screen, the card scrolls inside, nav stays pinned */
+  html, body { height: 100%; overflow: hidden; }
+  body { min-height: 0; height: 100vh; height: 100svh; height: 100dvh; padding: 0.9rem 1rem 0.75rem; justify-content: flex-start; }
+  .header { flex-shrink: 0; margin-bottom: 0.7rem; }
+  .progress-wrap { flex-shrink: 0; margin-bottom: 0.7rem; }
+  .card { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .screen.active { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .card-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .nav-bar { flex-shrink: 0; }
+  @media (max-width: 600px) {
+    body { padding: 0.6rem 0.75rem 0.5rem; }
+    .header { margin-bottom: 0.45rem; }
+    .logo { font-size: 1.15rem; }
+    .logo-sub { font-size: 0.62rem; margin-top: 0.1rem; }
+    .progress-wrap { margin-bottom: 0.5rem; }
+    .progress-meta { font-size: 0.68rem; margin-bottom: 0.25rem; }
   }
 
   .video-wrapper { position: relative; width: 100%; max-width: 400px; margin: 0.6rem auto; border-radius: 10px; overflow: hidden; background: #000; }
@@ -589,6 +607,7 @@
     currentScreen = n;
     updateProgress(n);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    const body = next.querySelector('.card-body'); if (body) body.scrollTop = 0;
   }
 
   function updateProgress(step) {
